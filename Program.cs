@@ -5,11 +5,11 @@ using System.Runtime.InteropServices;
 using System.Drawing;
 
 var modelPath = "models/model.onnx";
+// var modelPath = "/home/nicholas/bonsai-sleap/models/centered_instance/model.onnx";
 
 Console.WriteLine($"Using model: {modelPath}...");
 
 using var sessionOptions = new SessionOptions();
-sessionOptions.LogSeverityLevel = OrtLoggingLevel.ORT_LOGGING_LEVEL_INFO;
 
 Console.WriteLine($"Using session options: {sessionOptions}...");
 
@@ -18,6 +18,8 @@ using var cudaOptions = new OrtCUDAProviderOptions();
 Console.WriteLine($"Configuring CUDA provider with options: {cudaOptions}...");
 
 sessionOptions.AppendExecutionProvider_CUDA(cudaOptions);
+sessionOptions.ProfileOutputPathPrefix = "logs/onnxruntime_profile";
+sessionOptions.EnableProfiling = true;
 
 using var session = new InferenceSession(modelPath, sessionOptions);
 
